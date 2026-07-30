@@ -2,7 +2,7 @@
 
 **A from-scratch DDA software raycaster and a BSP dungeon generator for LÖVE, in ~4,200 lines of Lua. No 3D engine, no image assets, no dependencies.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 ![Town biome](docs/media/town.png)
 
