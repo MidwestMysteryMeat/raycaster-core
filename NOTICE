@@ -1,0 +1,51 @@
+Third-party notices for raycaster-core
+======================================
+
+This product includes software developed by third parties. The MIT license in
+LICENSE covers this project's own contribution; the notices below cover the
+third-party portions and must be retained in redistributions.
+
+
+-------------------------------------------------------------------------------
+DDA wall-casting loop in raycaster.lua
+-------------------------------------------------------------------------------
+
+The digital-differential-analyzer wall loop in `Raycaster.render()`
+(raycaster.lua) is derived from `raycaster_textured.cpp`, the reference
+implementation published with Lode Vandevenne's raycasting tutorial:
+
+    Tutorial: https://lodev.org/cgtutor/raycasting.html
+    Source:   https://lodev.org/cgtutor/files/raycaster_textured.cpp
+
+That source file is distributed by its author under the 2-clause BSD license,
+reproduced verbatim below. Clause 1 requires that this notice be retained in
+redistributions of source code; clause 2 requires it be reproduced in the
+documentation or other materials of binary redistributions.
+
+Copyright (c) 2004-2019, Lode Vandevenne
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+Note on "All rights reserved": that line is part of the standard BSD notice
+boilerplate and appears inside the grant above. It does not withdraw the
+permissions the following paragraph gives. The same phrase appears in the
+footer of the tutorial *page*; the code the page presents inline is the same
+code as the linked .cpp files, which carry this license.

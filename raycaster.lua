@@ -416,6 +416,19 @@ function Raycaster.render(player, config)
     local halfScreenH = screenHeight / 2
     local maxViewDist = Atmosphere.getMaxViewDist()
 
+    -- The DDA wall-casting loop below (ray setup, sideDist/deltaDist stepping,
+    -- perpendicular-distance and texX derivation) is derived from
+    -- raycaster_textured.cpp by Lode Vandevenne, published with the raycasting
+    -- tutorial at https://lodev.org/cgtutor/raycasting.html and distributed by its
+    -- author under the 2-clause BSD license:
+    --
+    --   Copyright (c) 2004-2019, Lode Vandevenne. All rights reserved.
+    --
+    -- See the NOTICE file at the repository root for the full license text, which
+    -- must be retained in redistributions. The door, stairs, corruption, flooding,
+    -- atmosphere, ceiling and z-buffer work layered into the loop is this project's
+    -- own and is covered by LICENSE (MIT).
+    --
     -- Cast a ray for each vertical stripe
     for x = 0, screenWidth - 1 do
         local cameraX = 2 * x / screenWidth - 1

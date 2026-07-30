@@ -155,9 +155,9 @@ Extracted from [Thresher's Hope](https://github.com/MidwestMysteryMeat/Threshers
 
 **Read [`PROVENANCE.md`](PROVENANCE.md) before redistributing.** The short version:
 
-`raycaster.lua` implements the classic **DDA raycasting algorithm** — the Wolfenstein 3D technique, most widely documented in Lode Vandevenne's raycasting tutorial — and was built with reference to existing open-source Lua/LÖVE raycaster implementations. It is **not a wholly original renderer**, and the specific upstream sources consulted were not recorded at the time.
+The DDA wall loop in `raycaster.lua` is derived from [`raycaster_textured.cpp`](https://lodev.org/cgtutor/files/raycaster_textured.cpp), the reference implementation published with Lode Vandevenne's [raycasting tutorial](https://lodev.org/cgtutor/raycasting.html). **That file is licensed BSD-2-Clause by its author** — permissive, no copyleft, no restriction on commercial use. Its copyright notice and licence text are reproduced in [`NOTICE`](NOTICE), and the loop itself carries an attribution comment.
 
-The algorithm itself is not the concern; DDA raycasting is decades old and freely described. Specific code expression could be. The MIT license here covers the copyright holder's own contribution and cannot grant rights over third-party code that may survive in that one file. If you are shipping commercially, review it — `PROVENANCE.md` explains exactly which ~150 lines are in question and how to rewrite them from the published algorithm if you would rather not carry the uncertainty.
+So: redistribute `NOTICE` alongside `LICENSE` and you have met every obligation. Nothing needs rewriting. An earlier revision of `PROVENANCE.md` warned that this code might be an unlicensed derivative of an all-rights-reserved tutorial page; that warning was mistaken — the tutorial's own source files carry the BSD grant — and `PROVENANCE.md` now records the resolved chain, including the Lua/LÖVE ports that were checked and ruled out as intermediaries.
 
 Everything else — `worldgen.lua`, `atmosphere.lua`, `themes.lua`, `doors.lua`, `corruption.lua`, `player.lua`, `camera.lua` — was written for this project.
 
@@ -171,4 +171,4 @@ Developed with AI assistance (Claude Code for implementation, Codex for review).
 
 ## License
 
-[MIT](LICENSE) — subject to the provenance caveat above.
+[MIT](LICENSE), plus BSD-2-Clause on the DDA wall loop — see [`NOTICE`](NOTICE) and [`PROVENANCE.md`](PROVENANCE.md). Both are permissive; keep both files with redistributions.
