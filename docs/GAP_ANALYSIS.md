@@ -34,6 +34,60 @@ streets" are the same width as `cave`'s passages.
 > Fix: derive the span from the requested width directly rather than from a halved,
 > floored radius.
 
+## Themes and presets: fewer distinct looks than the biome count suggests
+
+**14 biomes, 7 themes.** Each biome names a theme, and several name the same one:
+
+| Theme | Biomes using it |
+|---|---|
+| `dungeon` | `dungeon`, `cave`, `crypt`, `mine` |
+| `underwater` | `coral_reef`, `kelp_forest`, `volcanic_vent`, `abyssal_trench`, `sunken_ruins` |
+| `town`, `desert`, `forest`, `void`, `castle` | one biome each |
+
+Because the theme name also selects the atmosphere preset, biomes sharing a theme share their
+palette, fog, ambient light and colour grading as well. The five underwater biomes are
+pixel-for-pixel the same material and lighting; only the layout differs. This is the reason
+`wallTypes`/`secondaryWall` (above) matters so much — with a single wall index *and* a shared
+palette, four of the fourteen biomes are hard to tell apart in a screenshot.
+
+> Fix: give each biome its own theme key, or vary the palette per biome on top of a shared
+> base. `Themes.definitions` is a plain table; adding entries costs nothing at runtime.
+
+**Two themes are unreachable from any biome.** `wreck` and `habitat` are fully defined in both
+`themes.lua` and `atmosphere.lua` but no biome references them. They are reachable only by
+cycling `[T]` in the demo.
+
+**Five atmosphere presets are unreachable entirely.** `deep_ocean`, `surface`, `deep`, `abyss`
+and `trench` exist in `atmosphere.lua` with full hostile/safe variants, but have no
+counterpart in `themes.lua` and no biome names them — and `[T]` cycles `Themes.getList()`, so
+the demo cannot reach them either. That is roughly 170 lines of tuned preset data that nothing
+can currently select. Either wire them to biomes (`abyssal_trench` → `trench` and
+`sunken_ruins` → `deep_ocean` are the obvious pairings, and would immediately fix the
+five-identical-underwater-biomes problem) or delete them.
+
+## Leftovers from the game this came out of
+
+These are inert — they do not affect rendering or generation — but they will confuse anyone
+reading the modules as a clean library.
+
+**`player.lua` carries an unreachable swimming/depth model.** `Player.setSwimming` is never
+called by anything in this repo, so `player.isSwimming` is permanently `false`. That makes the
+`SWIM_SPEED` branch, the `SWIM_BOB_*` bob path, and the whole Space/LCtrl depth-control block
+(`player.depthInput`, written but read by nobody) dead in this repo. Roughly 25 lines.
+
+**`player.isInHabitat` is write-only.** `Player.setInHabitat` sets it and nothing ever reads
+it. `Player.setSpeedMultiplier` is likewise never called, but `speedMultiplier` *is* read, so
+that one is a working extension point rather than a leftover.
+
+**`renderFloodedFloor` is a near-verbatim copy of `renderCorruptedFloor`.** ~60 lines
+duplicated, differing only in which module is queried. If the flooding hook is kept, the two
+should share one parameterised floor-overlay routine.
+
+**Module headers describe the original game.** `atmosphere.lua` mentions conditions easing
+"when the player establishes a base" (that is what `setBaseEstablished`/`[G]` actually is),
+`corruption.lua` refers to "the Lich's influence", and `player.lua` describes an "underwater
+city builder". The code is generic; only the prose is not.
+
 ## Generator: structural limits
 
 **Floors are topologically a line.** `connectRooms` joins room `i` to room `i+1` and stops.

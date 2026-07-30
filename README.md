@@ -139,7 +139,9 @@ Same seed (`12345`), same 48×48×3 generator call, four different biomes:
 | ![Dungeon](docs/media/dungeon.png) **`dungeon`** — indoor, ceiling on, narrow corridors | ![Desert ruins](docs/media/desert_ruins.png) **`desert_ruins`** — outdoor, sky gradient, wide corridors |
 | ![Coral reef](docs/media/coral_reef.png) **`coral_reef`** — underwater palette, heavy fog | ![Town](docs/media/town.png) **`town`** — wide streets between building blocks |
 
-`void_sanctum` and `abyssal_trench` are near-black on purpose; their atmosphere presets sit at very low ambient. Press `G` to see them lit.
+All four shots are taken in the lit (`safe`) atmosphere variant, which is the demo default — `G` switches to `hostile`, which is darker. `void_sanctum` renders near-black even lit, because the `void` preset sits at ambient `0.30` in its safe variant and `0.10` in its hostile one; that is deliberate.
+
+Note that the 14 biomes share 7 themes between them: the four dungeon-family biomes (`dungeon`, `cave`, `crypt`, `mine`) all use the `dungeon` palette, and all five underwater biomes use `underwater`. They differ in layout — room sizing, corridor width, ceilings — but not in colour. See [`docs/GAP_ANALYSIS.md`](docs/GAP_ANALYSIS.md).
 
 ## Origin
 
