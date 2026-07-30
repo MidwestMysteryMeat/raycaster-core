@@ -171,4 +171,10 @@ Developed with AI assistance (Claude Code for implementation, Codex for review).
 
 ## License
 
-[MIT](LICENSE), plus BSD-2-Clause on the DDA wall loop — see [`NOTICE`](NOTICE) and [`PROVENANCE.md`](PROVENANCE.md). Both are permissive; keep both files with redistributions.
+Licensed under the **[Apache License 2.0](LICENSE)** — free to use, modify, fork and build on, commercially or not.
+
+**Credit is required.** Apache-2.0 §4(c)–(d) obliges you to keep the copyright notice and to reproduce [`NOTICE`](NOTICE) in anything you distribute, including binaries and hosted builds. Credit it as `raycaster-core by MysteryMeat` (https://github.com/MidwestMysteryMeat/raycaster-core) in your credits screen, About box, or docs. The project name and the MysteryMeat name are not licensed for endorsement or promotion (§6).
+
+The DDA wall loop additionally carries **BSD-2-Clause** from its upstream — see [`NOTICE`](NOTICE) and [`PROVENANCE.md`](PROVENANCE.md). Both licenses are permissive and compatible; keep both files with redistributions and satisfy both attribution requirements.
+
+Previously MIT; relicensed to Apache-2.0 on 2026-07-30. Snapshots released under MIT stay MIT.
