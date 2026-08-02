@@ -100,11 +100,14 @@ function Camera.update(player, dt, map)
     camState.planeY = player.planeY
     camState.horizonShift = horizonShift
 
-    -- Distance from camera to player - walls closer than this are between
-    -- camera and player and should not be rendered
+    -- Walls closer than this are between camera and player and should not
+    -- be rendered. The raycaster compares perpendicular wall distances, so
+    -- the threshold is the perpendicular distance from the camera to the
+    -- player's depth plane (projection onto the view direction), not the
+    -- euclidean camera-to-player gap, which over-culls at screen edges.
     local dx = player.x - camState.x
     local dy = player.y - camState.y
-    camState.minRenderDist = math.sqrt(dx * dx + dy * dy)
+    camState.minRenderDist = dx * camState.dirX + dy * camState.dirY
 
     return camState
 end

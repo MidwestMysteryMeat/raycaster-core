@@ -329,15 +329,33 @@ function WorldGen.generateFloor(width, height, biome, floorNum, totalFloors)
         -- Place up stairs in first room
         local firstRoom = rooms[1]
         local stairX, stairY = firstRoom.centerX, firstRoom.centerY
-        grid[stairY][stairX] = 11  -- Up stairs
-        table.insert(stairs, {
-            x = stairX,
-            y = stairY,
-            dir = "up",
-            targetFloor = floorNum - 1,
-            targetX = firstRoom.centerX + 0.5,  -- Placeholder
-            targetY = firstRoom.centerY + 0.5,
-        })
+        if grid[stairY][stairX] == 12 then
+            -- Single-room floor: the down stairs already occupy the room
+            -- center. Move the up stairs to an adjacent interior tile so
+            -- both stairs exist on the grid and the stairs list matches it.
+            if stairX + 1 <= firstRoom.x2 - 1 then
+                stairX = stairX + 1
+            elseif stairX - 1 >= firstRoom.x1 + 1 then
+                stairX = stairX - 1
+            elseif stairY + 1 <= firstRoom.y2 - 1 then
+                stairY = stairY + 1
+            elseif stairY - 1 >= firstRoom.y1 + 1 then
+                stairY = stairY - 1
+            else
+                stairX = nil  -- No free interior tile: keep the down stairs
+            end
+        end
+        if stairX then
+            grid[stairY][stairX] = 11  -- Up stairs
+            table.insert(stairs, {
+                x = stairX,
+                y = stairY,
+                dir = "up",
+                targetFloor = floorNum - 1,
+                targetX = stairX + 0.5,  -- Placeholder
+                targetY = stairY + 0.5,
+            })
+        end
     end
 
     -- Create floor data
